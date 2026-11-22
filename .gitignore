@@ -46,3 +46,19 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firebase configuration (contains API keys/app IDs)
+lib/firebase_options.dart
+**/google-services.json
+**/GoogleService-Info.plist
+.firebaserc
+
+# Environment / secret files
+.env
+.env.*
+*.env
+
+# Android signing keys (definitely sensitive)
+android/key.properties
+**/*.keystore
+**/*.jks
