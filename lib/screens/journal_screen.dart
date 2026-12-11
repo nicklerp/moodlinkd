@@ -1,49 +1,5 @@
-
+import 'package:moodlinkd/models/journal_entry.dart';
 import 'package:flutter/material.dart';
-
-// The moods a user can assign to a journal entry.
-enum JournalMood {
-  sad,
-  neutral,
-  happy,
-}
-
-// A simple data model for journal entries.
-class JournalEntry {
-  final String title;
-  final String content;
-  final DateTime date;
-  final JournalMood mood;
-
-  const JournalEntry({
-    required this.title,
-    required this.content,
-    required this.date,
-    required this.mood,
-  });
-}
-
-IconData moodIcon(JournalMood mood) {
-  switch (mood) {
-    case JournalMood.sad:
-      return Icons.sentiment_dissatisfied_outlined;
-    case JournalMood.neutral:
-      return Icons.sentiment_neutral_outlined;
-    case JournalMood.happy:
-      return Icons.sentiment_satisfied_alt_outlined;
-  }
-}
-
-String moodLabel(JournalMood mood) {
-  switch (mood) {
-    case JournalMood.sad:
-      return 'Sad';
-    case JournalMood.neutral:
-      return 'Neutral';
-    case JournalMood.happy:
-      return 'Happy';
-  }
-}
 
 class JournalScreen extends StatefulWidget {
   const JournalScreen({super.key});
