@@ -1,8 +1,29 @@
 
 import 'package:flutter/material.dart';
 import 'screens/journal_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'state/calendar_store.dart';
+
 void main() {
-  runApp(const MoodlinkdApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        StreamProvider<User?>.value(
+          value: FirebaseAuth.instance.authStateChanges(),
+          initialData: FirebaseAuth.instance.currentUser,
+        ),
+        ChangeNotifierProxyProvider<User?, CalendarStore>(
+          create: (_) => CalendarStore(),
+          update: (_, user, store) {
+            store!.attachUser(user?.uid);
+            return store;
+          },
+        ),
+      ],
+      child: const MoodlinkdApp(),
+    ),
+  );
 }
 
 class MoodlinkdApp extends StatelessWidget {
