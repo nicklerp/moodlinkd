@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'screens/journal_screen.dart';
+import 'screens/calendar_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'state/calendar_store.dart';
@@ -56,19 +57,10 @@ class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
   final List<Widget> _screens = const [
-    PlaceholderScreen(
-      title: 'Calendar',
-      icon: Icons.calendar_month,
-    ),
-    PlaceholderScreen(
-      title: 'Mood Graph',
-      icon: Icons.mood,
-    ),
+    CalendarScreen(),
+    PlaceholderScreen(title: 'Mood Graph', icon: Icons.mood),
     JournalScreen(),
-    PlaceholderScreen(
-      title: 'AI Assistant',
-      icon: Icons.auto_awesome,
-    ),
+    PlaceholderScreen(title: 'AI Assistant', icon: Icons.auto_awesome),
   ];
 
   final List<String> _titles = const [

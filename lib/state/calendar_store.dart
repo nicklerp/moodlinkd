@@ -20,6 +20,9 @@ class CalendarStore extends ChangeNotifier {
   bool _isLoading = false;
   String? _error;
 
+  bool get isLoading => _isLoading;
+  String? get error => _error;
+
   List<CalendarEvent> eventsFor(DateTime date) => _events[_normalize(date)] ?? const [];
   List<JournalEntry> journalEntriesFor(DateTime date) => _journalEntries[_normalize(date)] ?? const [];
 
