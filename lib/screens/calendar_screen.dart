@@ -41,8 +41,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
       body: Column(
         children: [
         TableCalendar(
-          firstDay: DateTime.utc(2020, 1, 1),
-          lastDay: DateTime.utc(2035, 12, 31),
+          firstDay: DateTime(2020, 1, 1),
+          lastDay: DateTime(2035, 12, 31),
           focusedDay: _focusedDay,
           calendarFormat: _format,
           selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
