@@ -1,8 +1,37 @@
-
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'screens/journal_screen.dart';
-void main() {
-  runApp(const MoodlinkdApp());
+import 'screens/calendar_screen.dart';
+import 'services/auth_service.dart';
+import 'package:provider/provider.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'state/calendar_store.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  runApp(
+    MultiProvider(
+      providers: [
+        StreamProvider<User?>.value(
+          value: FirebaseAuth.instance.authStateChanges(),
+          initialData: FirebaseAuth.instance.currentUser,
+        ),
+        ChangeNotifierProxyProvider<User?, CalendarStore>(
+          create: (_) => CalendarStore(),
+          update: (_, user, store) {
+            store!.attachUser(user?.uid);
+            return store;
+          },
+        ),
+      ],
+      child: const MoodlinkdApp(),
+    ),
+  );
 }
 
 class MoodlinkdApp extends StatelessWidget {
@@ -19,7 +48,7 @@ class MoodlinkdApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const MainScreen(),
+      home: const AuthGate(),
     );
   }
 }
@@ -35,19 +64,10 @@ class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
   final List<Widget> _screens = const [
-    PlaceholderScreen(
-      title: 'Calendar',
-      icon: Icons.calendar_month,
-    ),
-    PlaceholderScreen(
-      title: 'Mood Graph',
-      icon: Icons.mood,
-    ),
+    CalendarScreen(),
+    PlaceholderScreen(title: 'Mood Graph', icon: Icons.mood),
     JournalScreen(),
-    PlaceholderScreen(
-      title: 'AI Assistant',
-      icon: Icons.auto_awesome,
-    ),
+    PlaceholderScreen(title: 'AI Assistant', icon: Icons.auto_awesome),
   ];
 
   final List<String> _titles = const [

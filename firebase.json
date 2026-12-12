@@ -1,1 +1,27 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"mad-project2-zen","appId":"1:921841337491:android:1c90d40637e0d6daa33966","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"mad-project2-zen","configurations":{"android":"1:921841337491:android:1c90d40637e0d6daa33966"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "mad-project2-zen",
+          "appId": "1:921841337491:android:1c90d40637e0d6daa33966",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "mad-project2-zen",
+          "configurations": {
+            "android": "1:921841337491:android:1c90d40637e0d6daa33966"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "nam5",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}
