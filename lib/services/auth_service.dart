@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../screens/sign_in_screen.dart';
+import '../main.dart';
 
 
 
@@ -59,7 +60,7 @@ class _AuthGateState extends State<AuthGate> {
         }
         final user = snapshot.data;
         if (user == null) return const SignInScreen();
-        //screen the authentication sends to, prob calendar
+        return const MainScreen();
       },
     );
   }

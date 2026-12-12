@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'screens/journal_screen.dart';
 import 'screens/calendar_screen.dart';
+import 'services/auth_service.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'state/calendar_store.dart';
@@ -41,7 +42,7 @@ class MoodlinkdApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const MainScreen(),
+      home: const AuthGate(),
     );
   }
 }

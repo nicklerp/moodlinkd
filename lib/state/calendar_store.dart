@@ -122,6 +122,12 @@ class CalendarStore extends ChangeNotifier {
         .delete();
   }
 
+  List<JournalEntry> get allJournalEntries {
+    final all = _journalEntries.values.expand((e) => e).toList();
+    all.sort((a, b) => b.date.compareTo(a.date));
+    return all;
+  }
+
   @override
   void dispose() {
     _eventsSub?.cancel();
