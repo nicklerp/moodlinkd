@@ -5,6 +5,7 @@ import 'package:moodlinkd/state/calendar_store.dart';
 import 'package:moodlinkd/models/calendar_event.dart';
 import 'package:moodlinkd/models/journal_entry.dart';
 import 'package:moodlinkd/widgets/event_form.dart';
+import 'package:moodlinkd/widgets/journal_form.dart';
 
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
@@ -134,6 +135,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           )
         )
         ],
+    )
     );
   }
 
@@ -156,6 +158,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   Future<void> _createJournalEntry(BuildContext context) async {
-
+  final store = context.read<CalendarStore>();
+  final entry = await showJournalForm(context, initialDate: _selectedDay);
+  if (entry != null) {
+    await store.addJournalEntry(entry);
   }
+}
 }
