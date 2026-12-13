@@ -8,12 +8,23 @@ import 'services/auth_service.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'state/calendar_store.dart';
+import 'state/notification_preferences_store.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await notificationService.initialize();
+
+  final calendarStore = CalendarStore();
+  final notificationPrefsStore = NotificationPreferencesStore();
+
+  calendarStore.addListener(() {
+    notificationService.syncEventReminders(calendarStore.allEvents);
+  });
+  notificationPrefsStore.addListener(() {
+    notificationService.scheduleJournalReminders(notificationPrefsStore.prefs);
+  });
 
   runApp(
     MultiProvider(
@@ -23,11 +34,12 @@ void main() async {
           initialData: FirebaseAuth.instance.currentUser,
         ),
         ChangeNotifierProxyProvider<User?, CalendarStore>(
-          create: (_) => CalendarStore(),
-          update: (_, user, store) {
-            store!.attachUser(user?.uid);
-            return store;
-          },
+          create: (_) => calendarStore,
+          update: (_, user, store) { store!.attachUser(user?.uid); return store; },
+        ),
+        ChangeNotifierProxyProvider<User?, NotificationPreferencesStore>(
+          create: (_) => notificationPrefsStore,
+          update: (_, user, store) { store!.attachUser(user?.uid); return store; },
         ),
       ],
       child: const MoodlinkdApp(),
