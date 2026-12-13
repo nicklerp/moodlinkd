@@ -4,6 +4,7 @@ import 'firebase_options.dart';
 import 'screens/journal_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/mood_graph_screen.dart';
+import 'screens/notification_settings_screen.dart';
 import 'services/auth_service.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -96,6 +97,18 @@ class _MainScreenState extends State<MainScreen> {
       appBar: AppBar(
         title: Text(_titles[_selectedIndex]),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.notifications_outlined),
+            tooltip: 'Notification settings',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NotificationSettingsScreen()),
+              );
+            },
+          ),
+        ],
       ),
 
       body: IndexedStack(
