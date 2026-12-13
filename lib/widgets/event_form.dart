@@ -10,6 +10,8 @@ Future<CalendarEvent?> showEventForm(
   final formKey = GlobalKey<FormState>();
   DateTime startDate = initialDate ?? DateTime.now();
   DateTime endDate = initialDate ?? DateTime.now();
+  bool reminderEnabled = false;
+  int reminderMinutesBefore = 30;
 
   return showModalBottomSheet<CalendarEvent>(
     context: context,
@@ -68,6 +70,23 @@ Future<CalendarEvent?> showEventForm(
                       decoration: const InputDecoration(labelText: 'Description', border: OutlineInputBorder(), alignLabelWithHint: true),
                     ),
                     const SizedBox(height: 24),
+                    CheckboxListTile(
+                      value: reminderEnabled,
+                      title: const Text('Remind me before this event'),
+                      onChanged: (v) => updateForm(() => reminderEnabled = v ?? false),
+                    ),
+                    if (reminderEnabled)
+                      DropdownButtonFormField<int>(
+                        initialValue: reminderMinutesBefore,
+                        decoration: const InputDecoration(labelText: 'Remind me'),
+                        items: const [
+                          DropdownMenuItem(value: 10, child: Text('10 minutes before')),
+                          DropdownMenuItem(value: 30, child: Text('30 minutes before')),
+                          DropdownMenuItem(value: 60, child: Text('1 hour before')),
+                          DropdownMenuItem(value: 1440, child: Text('1 day before')),
+                        ],
+                        onChanged: (v) => updateForm(() => reminderMinutesBefore = v ?? 30),
+                      ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [

@@ -25,13 +25,8 @@ class NotificationService {
     tz.setLocalLocation(tz.getLocation(localZone));
 
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const iosInit = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
-    );
     await _plugin.initialize(
-      const InitializationSettings(android: androidInit, iOS: iosInit),
+      const InitializationSettings(android: androidInit),
     );
 
     final androidImpl = _plugin.resolvePlatformSpecificImplementation<
@@ -74,7 +69,6 @@ class NotificationService {
   int _eventNotificationId(String eventId) => 2000 + (eventId.hashCode & 0x7ffffff);
 
   Future<void> syncEventReminders(List<CalendarEvent> events) async {
-    // Clear the event-reminder ID range, then reschedule only what's enabled & still in the future.
     for (final event in events) {
       await _plugin.cancel(_eventNotificationId(event.id));
     }
