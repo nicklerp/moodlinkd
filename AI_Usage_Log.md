@@ -1,0 +1,1 @@
+We used github copilot for help across the notification and ai assistant areas of the project mostly to help with logic and layout of screens and preserving data privacy. Additionally had it suggest different packages that helped to shape the app into something that could be widely used.

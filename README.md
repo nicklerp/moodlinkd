@@ -1,17 +1,3 @@
 # moodlinkd
 
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+This app is a mashup between a couple of different apps being TimeTree and Daylio. Combining the two gives a calendar with ability to create a schedule with reminders alongside being able to create journal entries that have built in mood descriptions that get attached. The moods are what the AI reads to give light encouragement and or gentle reminders based on different mood trends. Mood is also utilized in the graph feature which creates a graph built on the mood linked to journal entries, functioning slightly differently across the different representations. Weekly and monthly views take a daily average mood and use those as points on the graph, then anything longer buckets them into weekly data points to provide a cleaner view of the data model rather than having 100s of data points which would make the graph look a lot messier.
