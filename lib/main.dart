@@ -76,6 +76,24 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
+  final AuthService _auth = AuthService();
+  bool _signingOut = false;
+
+  Future<void> _signOut() async {
+    if (_signingOut) return;
+    setState(() => _signingOut = true);
+
+    try {
+      await _auth.signOut();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Sign-out failed. Please try again.')),
+      );
+    } finally {
+      if (mounted) setState(() => _signingOut = false);
+    }
+  }
 
   final List<Widget> _screens = const [
     CalendarScreen(),
@@ -107,6 +125,11 @@ class _MainScreenState extends State<MainScreen> {
                 MaterialPageRoute(builder: (_) => const NotificationSettingsScreen()),
               );
             },
+          ),
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Sign Out',
+            onPressed: _signingOut ? null : _signOut,
           ),
         ],
       ),
