@@ -64,3 +64,20 @@ String moodLabel(JournalMood mood) {
       return 'Happy';
   }
 }
+
+double moodScore(JournalMood mood) {
+  switch (mood) {
+    case JournalMood.sad:
+      return 0.0;
+    case JournalMood.neutral:
+      return 0.5;
+    case JournalMood.happy:
+      return 1.0;
+  }
+}
+
+String emojiForMoodScore(double score) {
+  if (score < 1 / 3) return '😢';
+  if (score < 2 / 3) return '😐';
+  return '🙂';
+}
