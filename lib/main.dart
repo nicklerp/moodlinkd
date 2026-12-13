@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'screens/journal_screen.dart';
 import 'screens/calendar_screen.dart';
+import 'screens/mood_graph_screen.dart';
 import 'services/auth_service.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -65,7 +66,7 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Widget> _screens = const [
     CalendarScreen(),
-    PlaceholderScreen(title: 'Mood Graph', icon: Icons.mood),
+    MoodGraphScreen(),
     JournalScreen(),
     PlaceholderScreen(title: 'AI Assistant', icon: Icons.auto_awesome),
   ];
