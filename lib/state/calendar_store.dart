@@ -128,6 +128,12 @@ class CalendarStore extends ChangeNotifier {
     return all;
   }
 
+  List<CalendarEvent> get allEvents {
+  final all = _events.values.expand((e) => e).toList();
+  all.sort((a, b) => a.startDate.compareTo(b.startDate));
+  return all;
+}
+
   @override
   void dispose() {
     _eventsSub?.cancel();

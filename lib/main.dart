@@ -4,16 +4,28 @@ import 'firebase_options.dart';
 import 'screens/journal_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/mood_graph_screen.dart';
+import 'screens/notification_settings_screen.dart';
 import 'services/auth_service.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'state/calendar_store.dart';
+import 'state/notification_preferences_store.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await notificationService.initialize();
+
+  final calendarStore = CalendarStore();
+  final notificationPrefsStore = NotificationPreferencesStore();
+
+  calendarStore.addListener(() {
+    notificationService.syncEventReminders(calendarStore.allEvents);
+  });
+  notificationPrefsStore.addListener(() {
+    notificationService.scheduleJournalReminders(notificationPrefsStore.prefs);
+  });
 
   runApp(
     MultiProvider(
@@ -23,11 +35,12 @@ void main() async {
           initialData: FirebaseAuth.instance.currentUser,
         ),
         ChangeNotifierProxyProvider<User?, CalendarStore>(
-          create: (_) => CalendarStore(),
-          update: (_, user, store) {
-            store!.attachUser(user?.uid);
-            return store;
-          },
+          create: (_) => calendarStore,
+          update: (_, user, store) { store!.attachUser(user?.uid); return store; },
+        ),
+        ChangeNotifierProxyProvider<User?, NotificationPreferencesStore>(
+          create: (_) => notificationPrefsStore,
+          update: (_, user, store) { store!.attachUser(user?.uid); return store; },
         ),
       ],
       child: const MoodlinkdApp(),
@@ -84,6 +97,18 @@ class _MainScreenState extends State<MainScreen> {
       appBar: AppBar(
         title: Text(_titles[_selectedIndex]),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.notifications_outlined),
+            tooltip: 'Notification settings',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NotificationSettingsScreen()),
+              );
+            },
+          ),
+        ],
       ),
 
       body: IndexedStack(

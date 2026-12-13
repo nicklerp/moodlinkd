@@ -20,7 +20,10 @@ Future<JournalEntry?> showJournalForm(
       return StatefulBuilder(
         builder: (context, updateForm) {
           return Padding(
-            padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewInsetsOf(context).bottom +
+                  MediaQuery.viewPaddingOf(context).bottom,
+            ),
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: Form(
