@@ -22,11 +22,11 @@ class NotificationService {
   Future<void> initialize() async {
     tz_data.initializeTimeZones();
     final localZone = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(localZone));
+    tz.setLocalLocation(tz.getLocation(localZone.identifier));
 
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     await _plugin.initialize(
-      const InitializationSettings(android: androidInit),
+      settings: const InitializationSettings(android: androidInit),
     );
 
     final androidImpl = _plugin.resolvePlatformSpecificImplementation<
@@ -35,21 +35,20 @@ class NotificationService {
     await androidImpl?.requestExactAlarmsPermission();
   }
 
-  // Journal reminder IDs live in the 1000-1999 range to avoid colliding with event IDs.
   Future<void> scheduleJournalReminders(NotificationPreferences prefs) async {
     for (var id = 1000; id < 2000; id++) {
-      await _plugin.cancel(id);
+      await _plugin.cancel(id: id);
     }
 
     var id = 1000;
     for (final weekday in prefs.weekdays) {
       for (final time in prefs.times) {
         await _plugin.zonedSchedule(
-          id++,
-          'Time to journal',
-          'Take a moment to write about your day.',
-          _nextInstanceOfWeekdayTime(weekday, time.hour, time.minute),
-          const NotificationDetails(android: _journalChannel),
+          id: id++,
+          title: 'Time to journal',
+          body: 'Take a moment to write about your day.',
+          scheduledDate: _nextInstanceOfWeekdayTime(weekday, time.hour, time.minute),
+          notificationDetails: const NotificationDetails(android: _journalChannel),
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
           matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
         );
@@ -70,21 +69,21 @@ class NotificationService {
 
   Future<void> syncEventReminders(List<CalendarEvent> events) async {
     for (final event in events) {
-      await _plugin.cancel(_eventNotificationId(event.id));
+      await _plugin.cancel(id: _eventNotificationId(event.id));
     }
     for (final event in events) {
       if (!event.reminderEnabled) continue;
       final triggerTime = event.startDate.subtract(Duration(minutes: event.reminderMinutesBefore));
       if (triggerTime.isBefore(DateTime.now())) continue;
 
-      await _plugin.zonedSchedule(
-        _eventNotificationId(event.id),
-        event.title,
-        'Starting in ${_leadTimeLabel(event.reminderMinutesBefore)}',
-        tz.TZDateTime.from(triggerTime, tz.local),
-        const NotificationDetails(android: _eventChannel),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      );
+    await _plugin.zonedSchedule(
+      id: _eventNotificationId(event.id),
+      title: event.title,
+      body: 'Starting in ${_leadTimeLabel(event.reminderMinutesBefore)}',
+      scheduledDate: tz.TZDateTime.from(triggerTime, tz.local),
+      notificationDetails: const NotificationDetails(android: _eventChannel),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+    );
     }
   }
 
